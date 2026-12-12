@@ -28,6 +28,10 @@
   .cp .lg{display:flex;flex-wrap:wrap;gap:6px 16px;white-space:nowrap;justify-content:center;font-family:Karla,sans-serif;font-size:12px;margin-top:6px}
   .cp .lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
   .cp .lg i.ds{background:repeating-linear-gradient(90deg,#5e5e5e 0 5px,transparent 5px 9px)}
+  .cp table.ec td,.cp table.ec th{text-align:left;vertical-align:top}
+  .cp table.ec td:last-child,.cp table.ec th:last-child{text-align:right}
+  .cp table.ec td b{color:#050426;font-weight:700}
+  .cp table.ec small{display:block;font-family:Karla,sans-serif;font-size:12px;color:#8a8a96;margin-top:2px}
   .cp .note{font-family:Karla,sans-serif;font-size:13px;line-height:1.6;color:#5e5e5e;text-align:center;margin:8px auto 0;max-width:760px}
   @media (max-width:600px){.cp{padding:0 4px 56px}.cp h2{font-size:21px;gap:12px;margin:20px 0 12px}.cp h2:before,.cp h2:after{min-width:16px}.cp .pair{grid-template-columns:1fr}.cp .ty{grid-template-columns:1fr;gap:16px}.cp .fomc{grid-template-columns:repeat(2,1fr)}.cp table.rt{font-size:13px}.cp table.rt .hm{display:none}.cp table.rt td,.cp table.rt th{padding-left:6px;padding-right:6px}.cp .lg{gap:4px 12px;font-size:11px}}
 </style>
@@ -71,13 +75,21 @@
     </div>
   </div>
 
+  <h2>Upcoming Economic Releases</h2>
+  <div class="w">
+    <table class="rt ec">
+      <thead><tr><th>Date (ET)</th><th>Release</th><th>Prior Reading</th></tr></thead>
+      <tbody id="cpCal"><tr><td colspan="3" style="text-align:center">Loading&hellip;</td></tr></tbody>
+    </table>
+  </div>
+
   <h2>2027 FOMC Meetings</h2>
   <div class="w">
     <div class="fomc" id="cpFomc"></div>
     <p class="fn">&dagger; Summary of Economic Projections released. &Dagger; Monetary policy strategy meeting; no policy decision expected. Next meeting highlighted.</p>
   </div>
 
-  <p class="note">Sources: Treasury yields from the U.S. Department of the Treasury Daily Par Yield Curve; floating-rate benchmarks from the Federal Reserve Bank of New York; trend charts from Federal Reserve Economic Data (FRED) via TradingView; FOMC schedule from the Federal Reserve Board. Rates are daily published values and may lag the market by one or more business days. Shown for informational purposes only; not an offer, commitment, or quote for any financing.</p>
+  <p class="note">Sources: Treasury yields from the U.S. Department of the Treasury Daily Par Yield Curve; floating-rate benchmarks from the Federal Reserve Bank of New York; trend charts from Federal Reserve Economic Data (FRED) via TradingView; economic release dates from the U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, and U.S. Treasury, with prior readings from FRED; FOMC schedule from the Federal Reserve Board. Rates are daily published values and may lag the market by one or more business days. Shown for informational purposes only; not an offer, commitment, or quote for any financing.</p>
 </div>
 <script>
 (function(){
@@ -120,6 +132,17 @@
     L.forEach(function(k,i){var v=C.current.yields[k];if(v!=null)g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="#050426"><title>'+k+': '+v.toFixed(2)+'%</title></circle>'});
     svg.innerHTML=g;
   }).catch(function(){document.querySelector('#cpTsy tbody').innerHTML='<tr><td colspan="5" style="text-align:center">Rates temporarily unavailable &mdash; see <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">treasury.gov</a>.</td></tr>'});
+
+  // ---- Economic release calendar (BLS / BEA / Treasury via github.com/cappointe/market-data)
+  fetch('https://raw.githubusercontent.com/cappointe/market-data/main/data/calendar.json?h='+Math.floor(Date.now()/3600000)).then(function(r){return r.json()}).then(function(c){
+    var W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],h='';
+    var now=Date.now();
+    c.events.filter(function(e){return Date.parse(e.ts)>now-6*3600e3}).forEach(function(e){
+      var p=e.date.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
+      var pr=e.prior?e.prior.text+'<small>'+e.prior.period+'</small>':'&ndash;';
+      h+='<tr><td><b>'+W[d.getDay()]+', '+MO[d.getMonth()]+' '+d.getDate()+'</b><small>'+(e.time||'')+'</small></td><td class="nm">'+e.name+(e.period?'<small>'+e.period+'</small>':'')+'</td><td>'+pr+'</td></tr>'});
+    document.getElementById('cpCal').innerHTML=h||'<tr><td colspan="3" style="text-align:center">No scheduled releases in the next few weeks.</td></tr>';
+  }).catch(function(){document.getElementById('cpCal').innerHTML='<tr><td colspan="3" style="text-align:center">Calendar temporarily unavailable &mdash; see <a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener">bls.gov</a> and <a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener">bea.gov</a>.</td></tr>'});
 
   var M=[['Jan 26&ndash;27','2027-01-27',''],['Mar 16&ndash;17','2027-03-17','&dagger;'],['Apr 27&ndash;28','2027-04-28',''],['Jun 8&ndash;9','2027-06-09','&dagger;'],
          ['Jul 27&ndash;28','2027-07-28',''],['Sep 14&ndash;15','2027-09-15','&dagger;'],['Oct 26&ndash;27','2027-10-27','&Dagger;'],['Nov 16&ndash;17','2027-11-17','&dagger;']];
