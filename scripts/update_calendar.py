@@ -103,7 +103,7 @@ def classify_bea(summary):
     if s.startswith("Personal Income and Outlays"):
         period = s.split(",", 1)[1].strip() if "," in s else ""
         return "pce", "PCE Inflation (Personal Income & Outlays)", period
-    if (s.startswith("GDP") or s.startswith("Gross Domestic Product")) and "State" not in s and "County" not in s:
+    if (s.startswith("GDP") or s.startswith("Gross Domestic Product")) and not re.match(r"^(GDP|Gross Domestic Product) by (State|County|Industry)", s):
         est = re.search(r"\((Advance|Second|Third)[^)]*\)", s)
         q = re.search(r"(\d)(?:st|nd|rd|th) Quarter(?: and Year)? (\d{4})", s)
         period = ""
@@ -120,6 +120,31 @@ def short_period(p):
                               "August", "September", "October", "November", "December"]):
         p = p.replace(full, MON[i])
     return p
+
+
+BLS_PAGES = {"cpi": ("cpi", "Consumer Price Index (CPI)"), "jobs": ("empsit", "Employment Report"),
+             "ppi": ("ppi", "Producer Price Index (PPI)"), "jolts": ("jolts", "Job Openings (JOLTS)")}
+
+
+def bls_pages(pri, now, end):
+    """Per-release BLS schedule pages list dates well into next year."""
+    out = []
+    for key, (slug, name) in BLS_PAGES.items():
+        html = get("https://www.bls.gov/schedule/news_release/%s.htm" % slug)
+        text = re.sub(r"<[^>]+>", " ", html)
+        text = re.sub(r"\s+", " ", text)
+        for m in re.finditer(r"([A-Z][a-z]+ \d{4}) ([A-Z][a-z]{2})\.? (\d{1,2}), (\d{4}) (\d{1,2}):(\d{2}) (AM|PM)", text):
+            per, mon, day, yr, hh, mm, ap = m.groups()
+            if mon not in MON:
+                continue
+            h = int(hh) % 12 + (12 if ap == "PM" else 0)
+            when = dt.datetime(int(yr), MON.index(mon) + 1, int(day), h, int(mm), tzinfo=ET)
+            if when < now - dt.timedelta(hours=6) or when.date() > end:
+                continue
+            out.append({"key": key, "date": when.date().isoformat(), "time": fmt_time(when, True),
+                        "ts": when.isoformat(), "name": name, "period": short_period(per),
+                        "source": "bls", "prior": pri.get(key)})
+    return out
 
 
 # ------------------------------------------------------------ prior readings
@@ -219,10 +244,6 @@ def fmt_time(when, has_time):
 def from_ics(url, classify, source, pri, now, end):
     out = []
     allev = parse_ics(get(url))
-    print("%s: %d events total; upcoming sample:" % (source, len(allev)), file=sys.stderr)
-    for w, sm, _ in sorted(allev)[:400]:
-        if now.date() <= w.date() <= end:
-            print("   ", w.isoformat(), repr(sm[:90]), file=sys.stderr)
     for when, summary, has_time in allev:
         c = classify(summary)
         if not c or when < now - dt.timedelta(hours=6) or when.date() > end:
@@ -249,6 +270,7 @@ def main():
     events, status = [], {}
     for source, fn in [
         ("bls", lambda: from_ics(BLS_ICS, classify_bls, "bls", pri, now, end)),
+        ("bls_pages", lambda: bls_pages(pri, now, end)),
         ("bea", lambda: from_ics(BEA_ICS, classify_bea, "bea", pri, now, end)),
         ("treasury", lambda: auctions(now.date())),
     ]:
@@ -256,7 +278,7 @@ def main():
             got = fn()
             status[source] = "ok (%d)" % len(got)
         except Exception as e:  # noqa: BLE001
-            got = [e2 for e2 in old if e2.get("source") == source]
+            got = [e2 for e2 in old if e2.get("source") == source.split("_")[0]]
             for e2 in got:  # refresh prior readings on carried-over events
                 e2["prior"] = pri.get(e2["key"], e2.get("prior"))
             status[source] = "failed, kept %d previous: %s" % (len(got), str(e)[:120])
@@ -264,7 +286,7 @@ def main():
 
     # de-duplicate (same release, same day) and keep the next few
     seen, uniq = set(), []
-    for e in sorted(events, key=lambda x: x["ts"]):
+    for e in sorted(events, key=lambda x: (x["ts"], x["period"] == "")):
         k = (e["key"], e["date"])
         if k not in seen:
             seen.add(k)
