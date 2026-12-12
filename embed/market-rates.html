@@ -86,7 +86,7 @@
   <h2>2027 FOMC Meetings</h2>
   <div class="w">
     <div class="fomc" id="cpFomc"></div>
-    <p class="fn">&dagger; Summary of Economic Projections released. &Dagger; Monetary policy strategy meeting; no policy decision expected. Next meeting highlighted.</p>
+    <p class="fn">* Summary of Economic Projections released. ** Monetary policy strategy meeting; no policy decision expected. Next meeting highlighted.</p>
   </div>
 
   <p class="note">Sources: Treasury yields from the U.S. Department of the Treasury Daily Par Yield Curve; floating-rate benchmarks from the Federal Reserve Bank of New York; trend charts from Federal Reserve Economic Data (FRED) via TradingView; economic release dates from the U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, and U.S. Treasury, with prior readings from FRED; FOMC schedule from the Federal Reserve Board. Rates are daily published values and may lag the market by one or more business days. Shown for informational purposes only; not an offer, commitment, or quote for any financing.</p>
@@ -144,11 +144,11 @@
     document.getElementById('cpCal').innerHTML=h||'<tr><td colspan="3" style="text-align:center">No scheduled releases in the next few weeks.</td></tr>';
   }).catch(function(){document.getElementById('cpCal').innerHTML='<tr><td colspan="3" style="text-align:center">Calendar temporarily unavailable &mdash; see <a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener">bls.gov</a> and <a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener">bea.gov</a>.</td></tr>'});
 
-  var M=[['Jan 26&ndash;27','2027-01-27',''],['Mar 16&ndash;17','2027-03-17','&dagger;'],['Apr 27&ndash;28','2027-04-28',''],['Jun 8&ndash;9','2027-06-09','&dagger;'],
-         ['Jul 27&ndash;28','2027-07-28',''],['Sep 14&ndash;15','2027-09-15','&dagger;'],['Oct 26&ndash;27','2027-10-27','&Dagger;'],['Nov 16&ndash;17','2027-11-17','&dagger;']];
+  var M=[['Jan 26&ndash;27','2027-01-27',''],['Mar 16&ndash;17','2027-03-17','*'],['Apr 27&ndash;28','2027-04-28',''],['Jun 8&ndash;9','2027-06-09','*'],
+         ['Jul 27&ndash;28','2027-07-28',''],['Sep 14&ndash;15','2027-09-15','*'],['Oct 26&ndash;27','2027-10-27','**'],['Nov 16&ndash;17','2027-11-17','*']];
   var today=new Date();today.setHours(0,0,0,0);var found=false,h='';
   M.forEach(function(m){var d=new Date(m[1]+'T23:59:59');var cls='';if(d<today)cls='past';else if(!found){cls='next';found=true}
-    h+='<div class="'+cls+'"><b>'+m[0]+' '+m[2]+'</b><span>'+(m[2]==='&Dagger;'?'Strategy meeting':(cls==='past'?'Decision released':'Decision day 2'))+'</span></div>'});
+    h+='<div class="'+cls+'"><b>'+m[0]+' '+m[2]+'</b><span>'+(m[2]==='**'?'Strategy meeting':(cls==='past'?'Decision released':'Decision day 2'))+'</span></div>'});
   document.getElementById('cpFomc').innerHTML=h;
 })();
 </script>
