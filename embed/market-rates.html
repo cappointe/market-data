@@ -25,11 +25,11 @@
   .cp .tyl table.rt td,.cp .tyl table.rt th{padding:7px 8px}
   .cp .tyr svg{width:100%;height:auto;display:block}
   .cp .tyr text{font-family:Helvetica,Arial,sans-serif;font-size:11px;fill:#5e5e5e}
-  .cp .lg{display:flex;gap:16px;justify-content:center;font-family:Karla,sans-serif;font-size:12px;margin-top:6px}
+  .cp .lg{display:flex;flex-wrap:wrap;gap:6px 16px;white-space:nowrap;justify-content:center;font-family:Karla,sans-serif;font-size:12px;margin-top:6px}
   .cp .lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
   .cp .lg i.ds{background:repeating-linear-gradient(90deg,#5e5e5e 0 5px,transparent 5px 9px)}
   .cp .note{font-family:Karla,sans-serif;font-size:13px;line-height:1.6;color:#5e5e5e;text-align:center;margin:8px auto 0;max-width:760px}
-  @media (max-width:600px){.cp{padding:0 4px 56px}.cp h2{font-size:21px;gap:12px;margin:20px 0 12px}.cp h2:before,.cp h2:after{min-width:16px}.cp .pair{grid-template-columns:1fr}.cp .ty{grid-template-columns:1fr;gap:16px}.cp .fomc{grid-template-columns:repeat(2,1fr)}.cp table.rt{font-size:13px}.cp table.rt .hm{display:none}}
+  @media (max-width:600px){.cp{padding:0 4px 56px}.cp h2{font-size:21px;gap:12px;margin:20px 0 12px}.cp h2:before,.cp h2:after{min-width:16px}.cp .pair{grid-template-columns:1fr}.cp .ty{grid-template-columns:1fr;gap:16px}.cp .fomc{grid-template-columns:repeat(2,1fr)}.cp table.rt{font-size:13px}.cp table.rt .hm{display:none}.cp table.rt td,.cp table.rt th{padding-left:6px;padding-right:6px}.cp .lg{gap:4px 12px;font-size:11px}}
 </style>
 <div class="cp">
   <h2>U.S. Treasury Yield Curve</h2>
@@ -49,10 +49,10 @@
   <h2>Floating-Rate Benchmarks</h2>
   <div class="w">
     <table class="rt">
-      <thead><tr><th>Benchmark</th><th>Rate</th><th>Prior</th><th>Change (bps)</th><th class="hm">As of</th></tr></thead>
+      <thead><tr><th>Benchmark</th><th>Rate</th><th>Prior</th><th>Change<span class="hm"> (bps)</span></th><th class="hm">As of</th></tr></thead>
       <tbody id="cpFloat"><tr><td colspan="5" style="text-align:center">Loading&hellip;</td></tr></tbody>
     </table>
-    <p class="fn">* Prime Rate shown per the standard convention of the Fed Funds target upper bound plus 3.00%.</p>
+    <p class="fn">* Prime Rate shown per the standard convention of the Fed Funds target upper bound plus 3.00%. Changes in basis points.</p>
   </div>
 
   <h2>5- &amp; 10-Year Treasury Trends</h2>
@@ -110,15 +110,15 @@
     var sets=[[C.yearAgo,'#9aa3c7',2,''],[C.monthAgo,'#5e5e5e',1.5,'5 4'],[C.current,'#050426',2.5,'']].filter(function(s){return s[0]});
     var all=[];sets.forEach(function(s){L.forEach(function(k){var v=s[0].yields[k];if(v!=null)all.push(v)})});
     var lo=Math.floor((Math.min.apply(null,all)-0.1)*4)/4,hi=Math.ceil((Math.max.apply(null,all)+0.1)*4)/4;
-    var W=420,H=300,l=40,r=12,tp=14,b=30,pw=W-l-r,ph=H-tp-b;
+    var svg=document.getElementById('cpCurve'),W=Math.round(Math.min(520,Math.max(260,svg.getBoundingClientRect().width||420))),H=Math.round(W*0.7),l=42,r=10,tp=12,b=26,pw=W-l-r,ph=H-tp-b;svg.setAttribute('viewBox','0 0 '+W+' '+H);var sk=(pw/(L.length-1))<24;
     function X(i){return l+pw*i/(L.length-1)}function Y(v){return tp+ph*(1-(v-lo)/(hi-lo))}
     var g='',st=(hi-lo)>2?0.5:0.25;
     for(var v=lo;v<=hi+1e-9;v+=st){g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(5,4,38,0.08)"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v.toFixed(2)+'%</text>'}
-    L.forEach(function(k,i){g+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle">'+k+'</text>'});
+    L.forEach(function(k,i){if(sk&&i%2)return;g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+k+'</text>'});
     sets.forEach(function(s){var p='';L.forEach(function(k,i){var v=s[0].yields[k];if(v!=null)p+=(p?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});
       g+='<path d="'+p+'" fill="none" stroke="'+s[1]+'" stroke-width="'+s[2]+'"'+(s[3]?' stroke-dasharray="'+s[3]+'"':'')+' stroke-linejoin="round"/>'});
     L.forEach(function(k,i){var v=C.current.yields[k];if(v!=null)g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="#050426"><title>'+k+': '+v.toFixed(2)+'%</title></circle>'});
-    document.getElementById('cpCurve').innerHTML=g;
+    svg.innerHTML=g;
   }).catch(function(){document.querySelector('#cpTsy tbody').innerHTML='<tr><td colspan="5" style="text-align:center">Rates temporarily unavailable &mdash; see <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">treasury.gov</a>.</td></tr>'});
 
   var M=[['Jan 26&ndash;27','2027-01-27',''],['Mar 16&ndash;17','2027-03-17','&dagger;'],['Apr 27&ndash;28','2027-04-28',''],['Jun 8&ndash;9','2027-06-09','&dagger;'],
