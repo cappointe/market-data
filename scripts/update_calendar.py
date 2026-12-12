@@ -168,9 +168,10 @@ def priors():
         d, h = yoy(fred("PCEPI")); _, c = yoy(fred("PCEPILFE"))
         return {"text": "%.1f%% y/y; core %.1f%%" % (h, c), "period": mlabel(d)}
     def gdp():
-        g = fred("A191RL1Q225SBAR")[-1]
-        q = (g[0].month - 1) // 3 + 1
-        return {"text": "%+.1f%% annualized" % g[1], "period": "Q%d %d" % (q, g[0].year)}
+        o = fred("GDPC1")
+        (d, v), (_, v0) = o[-1], o[-2]
+        q = (d.month - 1) // 3 + 1
+        return {"text": "%+.1f%% annualized" % (((v / v0) ** 4 - 1) * 100), "period": "Q%d %d" % (q, d.year)}
     for k, f in [("cpi", cpi), ("jobs", jobs), ("ppi", ppi), ("jolts", jolts), ("pce", pce), ("gdp", gdp)]:
         safe(k, f)
     return p
@@ -191,7 +192,7 @@ def auctions(today):
                     break
         except Exception as e:  # noqa: BLE001
             print("auction prior %s failed: %s" % (term, e), file=sys.stderr)
-    data = json.loads(get(FISCAL + "upcoming_auctions?sort=auction_date&page[size]=100"))["data"]
+    data = json.loads(get(FISCAL + "upcoming_auctions?filter=auction_date:gte:%s&sort=auction_date&page[size]=100" % today.isoformat()))["data"]
     for r in data:
         term = (r.get("security_term") or "").strip()
         if term not in ("10-Year", "30-Year") and not re.match(r"^(9-Year 1\d-Month|29-Year 1\d-Month)$", term):
@@ -217,7 +218,12 @@ def fmt_time(when, has_time):
 
 def from_ics(url, classify, source, pri, now, end):
     out = []
-    for when, summary, has_time in parse_ics(get(url)):
+    allev = parse_ics(get(url))
+    print("%s: %d events total; upcoming sample:" % (source, len(allev)), file=sys.stderr)
+    for w, sm, _ in sorted(allev)[:400]:
+        if now.date() <= w.date() <= end:
+            print("   ", w.isoformat(), repr(sm[:90]), file=sys.stderr)
+    for when, summary, has_time in allev:
         c = classify(summary)
         if not c or when < now - dt.timedelta(hours=6) or when.date() > end:
             continue
