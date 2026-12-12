@@ -1,0 +1,34 @@
+name: Update Treasury yield curve
+
+on:
+  schedule:
+    # Treasury posts the day's par yield curve around 4:45pm ET.
+    - cron: "30 22 * * 1-5"   # ~5:30pm ET weekdays
+    - cron: "15 2 * * 2-6"    # late-evening backup run
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-treasury
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Treasury par yield curve
+        run: python3 scripts/update_treasury.py
+      - name: Commit if changed
+        run: |
+          git config user.name "cappointe-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/treasury.json
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "Update Treasury yield curve $(date -u +%Y-%m-%d)"
+            git push
+          fi
