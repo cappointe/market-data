@@ -33,6 +33,18 @@
   .cp table.ec td b{color:#050426;font-weight:700}
   .cp table.ec small{display:block;font-family:Karla,sans-serif;font-size:12px;color:#8a8a96;margin-top:2px}
   .cp .note{font-family:Karla,sans-serif;font-size:13px;line-height:1.6;color:#5e5e5e;text-align:center;margin:8px auto 0;max-width:760px}
+  .cp .tr{min-width:0}
+  .cp .trn{font-family:'League Spartan',Arial,sans-serif;font-weight:600;font-size:18px;color:#050426;margin:0}
+  .cp .trv{font-family:'League Spartan',Arial,sans-serif;font-weight:600;font-size:30px;color:#050426;margin:6px 0 0;line-height:1.1}
+  .cp .trc{font-size:14px;margin:4px 0 10px}
+  .cp .trc small{font-family:Karla,sans-serif;font-size:12px;color:#8a8a96;margin-left:6px}
+  .cp .trb{display:flex;gap:6px;margin-bottom:6px}
+  .cp .trb button{font-family:Karla,sans-serif;font-size:12px;font-weight:700;border:1px solid #d9d9e0;background:#fff;color:#5e5e5e;padding:4px 12px;cursor:pointer}
+  .cp .trb button.on{background:#050426;border-color:#050426;color:#fff}
+  .cp .trp{position:relative}
+  .cp .trp svg{width:100%;height:auto;display:block}
+  .cp .trp text{font-family:Helvetica,Arial,sans-serif;font-size:11px;fill:#5e5e5e}
+  .cp .tip{position:absolute;top:0;pointer-events:none;background:#050426;color:#fff;font-family:Karla,sans-serif;font-size:12px;padding:4px 8px;white-space:nowrap;display:none;transform:translateX(-50%)}
   @media (max-width:600px){.cp{padding:0 4px 56px}.cp h2{font-size:21px;gap:12px;margin:20px 0 12px}.cp h2:before,.cp h2:after{min-width:16px}.cp .pair{grid-template-columns:1fr}.cp .ty{grid-template-columns:1fr;gap:16px}.cp .fomc{grid-template-columns:repeat(2,1fr)}.cp table.rt{font-size:13px}.cp table.rt .hm{display:none}.cp table.rt td,.cp table.rt th{padding-left:6px;padding-right:6px}.cp .lg{gap:4px 12px;font-size:11px}}
 </style>
 <div class="cp">
@@ -61,19 +73,10 @@
 
   <h2>5- &amp; 10-Year Treasury Trends</h2>
   <div class="w pair">
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
-      {"symbols":[["5-Year Treasury","FRED:DGS5|12M"]],"chartOnly":false,"width":"100%","height":320,"locale":"en","colorTheme":"light","autosize":false,"showVolume":false,"hideDateRanges":false,"hideSymbolLogo":true,"scalePosition":"right","scaleMode":"Normal","fontFamily":"Helvetica, Arial, sans-serif","fontColor":"#5e5e5e","gridLineColor":"rgba(5,4,38,0.06)","lineWidth":2,"lineColor":"#050426","topColor":"rgba(5,4,38,0.18)","bottomColor":"rgba(5,4,38,0)","isTransparent":true,"chartType":"area","dateRanges":["12m|1D","60m|1W","all|1M"]}
-      </script>
-    </div>
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
-      {"symbols":[["10-Year Treasury","FRED:DGS10|12M"]],"chartOnly":false,"width":"100%","height":320,"locale":"en","colorTheme":"light","autosize":false,"showVolume":false,"hideDateRanges":false,"hideSymbolLogo":true,"scalePosition":"right","scaleMode":"Normal","fontFamily":"Helvetica, Arial, sans-serif","fontColor":"#5e5e5e","gridLineColor":"rgba(5,4,38,0.06)","lineWidth":2,"lineColor":"#050426","topColor":"rgba(5,4,38,0.18)","bottomColor":"rgba(5,4,38,0)","isTransparent":true,"chartType":"area","dateRanges":["12m|1D","60m|1W","all|1M"]}
-      </script>
-    </div>
+    <div class="tr" id="cpT5"><p class="trn">5-Year Treasury Yield</p><p class="trv">&nbsp;</p><p class="trc">&nbsp;</p><div class="trb"><button data-r="1" class="on">1Y</button><button data-r="5">5Y</button></div><div class="trp"><svg></svg><div class="tip"></div></div></div>
+    <div class="tr" id="cpT10"><p class="trn">10-Year Treasury Yield</p><p class="trv">&nbsp;</p><p class="trc">&nbsp;</p><div class="trb"><button data-r="1" class="on">1Y</button><button data-r="5">5Y</button></div><div class="trp"><svg></svg><div class="tip"></div></div></div>
   </div>
+  <p class="fn" id="cpTrAsOf" style="margin-top:-18px;margin-bottom:28px">Daily closing yields.</p>
 
   <h2>Upcoming Economic Releases</h2>
   <div class="w">
@@ -89,7 +92,7 @@
     <p class="fn">* Summary of Economic Projections released. ** Monetary policy strategy meeting; no policy decision expected. Next meeting highlighted.</p>
   </div>
 
-  <p class="note">Sources: Treasury yields from the U.S. Department of the Treasury Daily Par Yield Curve; floating-rate benchmarks from the Federal Reserve Bank of New York; trend charts from Federal Reserve Economic Data (FRED) via TradingView; economic release dates from the U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, and U.S. Treasury, with prior readings from FRED; FOMC schedule from the Federal Reserve Board. Rates are daily published values and may lag the market by one or more business days. Shown for informational purposes only; not an offer, commitment, or quote for any financing.</p>
+  <p class="note">Sources: Treasury yields from the U.S. Department of the Treasury Daily Par Yield Curve; floating-rate benchmarks from the Federal Reserve Bank of New York; 5- and 10-year trend charts from the same U.S. Treasury daily closing data; economic release dates from the U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, and U.S. Treasury, with prior readings from FRED; FOMC schedule from the Federal Reserve Board. Rates are daily published values and may lag the market by one or more business days. Shown for informational purposes only; not an offer, commitment, or quote for any financing.</p>
 </div>
 <script>
 (function(){
@@ -132,6 +135,51 @@
     L.forEach(function(k,i){var v=C.current.yields[k];if(v!=null)g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="#050426"><title>'+k+': '+v.toFixed(2)+'%</title></circle>'});
     svg.innerHTML=g;
   }).catch(function(){document.querySelector('#cpTsy tbody').innerHTML='<tr><td colspan="5" style="text-align:center">Rates temporarily unavailable &mdash; see <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">treasury.gov</a>.</td></tr>'});
+
+  // ---- 5Y / 10Y trend charts (U.S. Treasury closes via github.com/cappointe/market-data)
+  fetch('https://raw.githubusercontent.com/cappointe/market-data/main/data/history.json?h='+Math.floor(Date.now()/3600000)).then(function(r){return r.json()}).then(function(hj){
+    var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function pd(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])}
+    function lab(d){return MO[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
+    function chart(id,key){
+      var box=document.getElementById(id),all=hj.series[key];if(!all||!all.length)throw 0;
+      var last=all[all.length-1],svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+      box.querySelector('.trv').innerHTML=last[1].toFixed(2)+'%';
+      function draw(yrs){
+        var end=pd(last[0]),st=new Date(end.getFullYear()-yrs,end.getMonth(),end.getDate());
+        var d=all.filter(function(p){return pd(p[0])>=st});if(d.length<2)d=all;
+        var ch=Math.round((last[1]-d[0][1])*100),cl=ch>0?'up':(ch<0?'dn':'');
+        box.querySelector('.trc').innerHTML='<span class="'+cl+'">'+(ch>0?'+':(ch<0?'&minus;':''))+Math.abs(ch)+' bps</span><small>past '+(yrs===1?'year':yrs+' years')+'</small>';
+        var vals=d.map(function(p){return p[1]}),lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pad=Math.max(0.05,(hi-lo)*0.08);lo-=pad;hi+=pad;
+        var stp=(hi-lo)>2.5?1:((hi-lo)>1.2?0.5:0.25);lo=Math.floor(lo/stp)*stp;hi=Math.ceil(hi/stp)*stp;
+        var W=Math.round(Math.min(560,Math.max(260,svg.getBoundingClientRect().width||420))),H=Math.round(W*0.55),l=8,r=46,tp=8,b=22,pw=W-l-r,ph=H-tp-b;
+        svg.setAttribute('viewBox','0 0 '+W+' '+H);
+        var t0=pd(d[0][0]).getTime(),t1=pd(d[d.length-1][0]).getTime();
+        function X(s){return l+pw*(pd(s).getTime()-t0)/(t1-t0)}function Y(v){return tp+ph*(1-(v-lo)/(hi-lo))}
+        var g='';for(var v=lo;v<=hi+1e-9;v+=stp){g+='<line x1="'+l+'" x2="'+(l+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(5,4,38,0.08)"/><text x="'+(l+pw+6)+'" y="'+(Y(v)+4)+'">'+v.toFixed(stp<0.5?2:1)+'%</text>'}
+        var sd=pd(d[0][0]),ed=pd(d[d.length-1][0]),n=yrs===1?4:5;
+        for(var i=1;i<=n;i++){var td=new Date(sd.getTime()+(ed-sd)*i/(n+1));var tx=l+pw*i/(n+1);g+='<text x="'+tx+'" y="'+(H-6)+'" text-anchor="middle">'+(yrs===1?MO[td.getMonth()]:td.getFullYear())+'</text>'}
+        var p='';d.forEach(function(q){p+=(p?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)});
+        g+='<path d="'+p+'L'+(l+pw)+' '+(tp+ph)+'L'+l+' '+(tp+ph)+'Z" fill="rgba(5,4,38,0.07)"/><path d="'+p+'" fill="none" stroke="#050426" stroke-width="2" stroke-linejoin="round"/>';
+        g+='<line class="xh" x1="0" x2="0" y1="'+tp+'" y2="'+(tp+ph)+'" stroke="#050426" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/><circle class="xd" r="4" fill="#050426" visibility="hidden"/>';
+        g+='<rect x="'+l+'" y="'+tp+'" width="'+pw+'" height="'+ph+'" fill="transparent"/>';
+        svg.innerHTML=g;
+        var xh=svg.querySelector('.xh'),xd=svg.querySelector('.xd');
+        function mv(ev){var rc=svg.getBoundingClientRect(),cx=((ev.touches?ev.touches[0].clientX:ev.clientX)-rc.left)*W/rc.width;
+          var k=Math.round((cx-l)/pw*(d.length-1));k=Math.max(0,Math.min(d.length-1,k));var q=d[k],x=X(q[0]),y=Y(q[1]);
+          xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');xd.setAttribute('cx',x);xd.setAttribute('cy',y);xd.setAttribute('visibility','visible');
+          tip.style.display='block';tip.style.left=(x*rc.width/W)+'px';tip.innerHTML=lab(pd(q[0]))+' &middot; '+q[1].toFixed(2)+'%'}
+        function out(){xh.setAttribute('visibility','hidden');xd.setAttribute('visibility','hidden');tip.style.display='none'}
+        svg.onmousemove=mv;svg.ontouchmove=mv;svg.onmouseleave=out;svg.ontouchend=out;
+      }
+      var bs=box.querySelectorAll('.trb button');
+      for(var i=0;i<bs.length;i++)bs[i].onclick=function(){for(var j=0;j<bs.length;j++)bs[j].className='';this.className='on';draw(+this.getAttribute('data-r'))};
+      draw(1);
+      return last[0];
+    }
+    var a=chart('cpT5','5Y');chart('cpT10','10Y');
+    document.getElementById('cpTrAsOf').innerHTML='Daily closing yields from the U.S. Treasury, as of '+lab(pd(a))+'.';
+  }).catch(function(){var e=document.getElementById('cpTrAsOf');if(e)e.innerHTML='Trend data temporarily unavailable.'});
 
   // ---- Economic release calendar (BLS / BEA / Treasury via github.com/cappointe/market-data)
   fetch('https://raw.githubusercontent.com/cappointe/market-data/main/data/calendar.json?h='+Math.floor(Date.now()/3600000)).then(function(r){return r.json()}).then(function(c){

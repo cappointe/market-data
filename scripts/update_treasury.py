@@ -107,6 +107,66 @@ def main():
     OUT.write_text(json.dumps(data, indent=1) + "\n")
     print(f"wrote {OUT} as of {as_of}")
 
+    try:
+        update_history(rows, today)
+    except Exception as e:  # history is a nice-to-have; never fail the main update
+        print(f"warn: history: {e}", file=sys.stderr)
+
+
+HIST = OUT.parent / "history.json"
+HIST_TENORS = ("5Y", "10Y")
+HIST_YEARS = 5
+YEAR_URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+            "pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={y}")
+
+
+def fetch_year(year):
+    req = urllib.request.Request(YEAR_URL.format(y=year),
+                                 headers={"User-Agent": "cappointe-market-data/1.0"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        got = parse(r.read().decode("utf-8"))
+    if got:
+        return got
+    out = {}  # fall back to month-by-month
+    for m in range(1, 13):
+        try:
+            out.update(fetch_month(year, m))
+        except Exception as e:
+            print(f"warn: {year}-{m:02d}: {e}", file=sys.stderr)
+    return out
+
+
+def update_history(rows, today):
+    """Keep data/history.json: daily closes for the 5Y and 10Y, last HIST_YEARS years."""
+    start = today.replace(year=today.year - HIST_YEARS).isoformat()
+    series = {t: {} for t in HIST_TENORS}
+    if HIST.exists():
+        old = json.loads(HIST.read_text())
+        for t in HIST_TENORS:
+            series[t] = {d: v for d, v in old.get("series", {}).get(t, [])}
+    have = sorted(series[HIST_TENORS[0]])
+    if not have or have[0] > (dt.date.fromisoformat(start) + dt.timedelta(days=10)).isoformat():
+        for y in range(today.year - HIST_YEARS, today.year + 1):
+            try:
+                got = fetch_year(y)
+            except Exception as e:
+                print(f"warn: year {y}: {e}", file=sys.stderr)
+                continue
+            for d, vals in got.items():
+                for t in HIST_TENORS:
+                    if t in vals:
+                        series[t][d] = vals[t]
+    for d, vals in rows.items():  # recent months fetched above always win
+        for t in HIST_TENORS:
+            if t in vals:
+                series[t][d] = vals[t]
+    out = {"source": "U.S. Department of the Treasury, Daily Par Yield Curve Rates",
+           "series": {t: [[d, series[t][d]] for d in sorted(series[t]) if d >= start]
+                      for t in HIST_TENORS},
+           "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    HIST.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    print(f"wrote {HIST}: " + ", ".join(f"{t} {len(out['series'][t])} days" for t in HIST_TENORS))
+
 
 if __name__ == "__main__":
     main()

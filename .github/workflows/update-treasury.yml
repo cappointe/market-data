@@ -6,6 +6,9 @@ on:
     - cron: "30 22 * * 1-5"   # ~5:30pm ET weekdays
     - cron: "15 2 * * 2-6"    # late-evening backup run
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/**']
 
 permissions:
   contents: write
