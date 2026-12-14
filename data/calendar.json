@@ -1,9 +1,9 @@
 {
  "source": "U.S. Bureau of Labor Statistics; U.S. Bureau of Economic Analysis; U.S. Department of the Treasury; prior readings from FRED (Federal Reserve Bank of St. Louis)",
- "generated": "2026-12-12T06:31:01-05:00",
+ "generated": "2026-12-14T18:43:03-05:00",
  "status": {
   "bls": "ok (1)",
-  "bls_pages": "ok (7)",
+  "bls_pages": "ok (9)",
   "bea": "ok (4)",
   "treasury": "ok (0)"
  },
