@@ -1,6 +1,6 @@
 {
  "source": "U.S. Bureau of Labor Statistics; U.S. Bureau of Economic Analysis; U.S. Department of the Treasury; prior readings from FRED (Federal Reserve Bank of St. Louis)",
- "generated": "2026-12-17T21:57:46-05:00",
+ "generated": "2026-12-18T17:57:05-05:00",
  "status": {
   "bls": "ok (0)",
   "bls_pages": "ok (8)",
@@ -16,10 +16,7 @@
    "name": "GDP (Third Estimate)",
    "period": "Q3 2026",
    "source": "bea",
-   "prior": {
-    "text": "+4.3% annualized",
-    "period": "Q3 2026"
-   }
+   "prior": null
   },
   {
    "key": "pce",
@@ -29,10 +26,7 @@
    "name": "PCE Inflation (Personal Income & Outlays)",
    "period": "Nov 2026",
    "source": "bea",
-   "prior": {
-    "text": "3.8% y/y; core 3.3%",
-    "period": "Oct 2026"
-   }
+   "prior": null
   },
   {
    "key": "jolts",
@@ -42,10 +36,7 @@
    "name": "Job Openings (JOLTS)",
    "period": "Nov 2026",
    "source": "bls",
-   "prior": {
-    "text": "7.74M openings",
-    "period": "Oct 2026"
-   }
+   "prior": null
   },
   {
    "key": "jobs",
@@ -81,10 +72,7 @@
    "name": "Producer Price Index (PPI)",
    "period": "Dec 2026",
    "source": "bls",
-   "prior": {
-    "text": "5.7% y/y (final demand)",
-    "period": "Nov 2026"
-   }
+   "prior": null
   },
   {
    "key": "gdp",
@@ -94,10 +82,7 @@
    "name": "GDP (Advance Estimate)",
    "period": "Q4 2026",
    "source": "bea",
-   "prior": {
-    "text": "+4.3% annualized",
-    "period": "Q3 2026"
-   }
+   "prior": null
   },
   {
    "key": "pce",
@@ -107,10 +92,7 @@
    "name": "PCE Inflation (Personal Income & Outlays)",
    "period": "Dec 2026",
    "source": "bea",
-   "prior": {
-    "text": "3.8% y/y; core 3.3%",
-    "period": "Oct 2026"
-   }
+   "prior": null
   }
  ]
 }
