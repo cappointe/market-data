@@ -1,6 +1,6 @@
 {
  "source": "U.S. Bureau of Labor Statistics; U.S. Bureau of Economic Analysis; U.S. Department of the Treasury; prior readings from FRED (Federal Reserve Bank of St. Louis)",
- "generated": "2026-12-18T17:57:05-05:00",
+ "generated": "2026-12-18T21:55:46-05:00",
  "status": {
   "bls": "ok (0)",
   "bls_pages": "ok (8)",
@@ -16,7 +16,10 @@
    "name": "GDP (Third Estimate)",
    "period": "Q3 2026",
    "source": "bea",
-   "prior": null
+   "prior": {
+    "text": "+4.3% annualized",
+    "period": "Q3 2026"
+   }
   },
   {
    "key": "pce",
@@ -46,10 +49,7 @@
    "name": "Employment Report",
    "period": "Dec 2026",
    "source": "bls",
-   "prior": {
-    "text": "-6K jobs; 4.0% unemployment",
-    "period": "Nov 2026"
-   }
+   "prior": null
   },
   {
    "key": "cpi",
@@ -59,10 +59,7 @@
    "name": "Consumer Price Index (CPI)",
    "period": "Dec 2026",
    "source": "bls",
-   "prior": {
-    "text": "3.7% y/y; core 2.9%",
-    "period": "Nov 2026"
-   }
+   "prior": null
   },
   {
    "key": "ppi",
@@ -82,7 +79,10 @@
    "name": "GDP (Advance Estimate)",
    "period": "Q4 2026",
    "source": "bea",
-   "prior": null
+   "prior": {
+    "text": "+4.3% annualized",
+    "period": "Q3 2026"
+   }
   },
   {
    "key": "pce",
